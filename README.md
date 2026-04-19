@@ -1,21 +1,112 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# cloudbased-Email-management
 
-# Run and deploy your AI Studio app
+Cloud-based email management system for sending single or bulk emails, tracking delivery activity, and viewing queue-backed analytics. The app uses React + Vite on the frontend and an Express/TypeScript API on the backend with MongoDB, Redis, and BullMQ.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/4439f8ed-1081-4a1f-9c34-13c3e36be4ea
+- Authentication with login and registration.
+- Dashboard overview with live email activity and infrastructure metrics.
+- Single email sending and bulk campaign support.
+- Redis-backed queue processing with BullMQ workers.
+- Analytics endpoints for delivery statistics and queue status.
+- Docker support for local containerized runs.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:** Node.js
+- Frontend: React, Vite, TypeScript, Tailwind CSS
+- Backend: Express, TypeScript
+- Database: MongoDB
+- Queue: Redis, BullMQ
+- Email: Resend or SMTP via Nodemailer
+
+## Prerequisites
+
+- Node.js 20 or later
+- MongoDB instance or MongoDB Atlas connection string
+- Redis instance
+- Email provider credentials
+
+## Environment Variables
+
+Create a local `.env` file with the variables used by the app:
+
+```env
+MONGODB_URI=
+JWT_SECRET=
+REDIS_URL=
+
+RESEND_API_KEY=
+FROM_EMAIL=
+
+SMTP_HOST=
+SMTP_PORT=
+SMTP_SECURE=
+SMTP_USER=
+SMTP_PASS=
+
+MOCK_SENDING=
+```
+
+Notes:
+
+- `MOCK_SENDING=true` enables demo mode when you do not want to send real emails.
+- If SMTP variables are not set, the app falls back to Resend when `RESEND_API_KEY` is available.
+- The server defaults to `redis://localhost:6379` when `REDIS_URL` is not provided.
+
+## Local Development
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
 
-# cloudbased-Email-management
+   ```bash
+   npm install
+   ```
+
+2. Add your environment variables to `.env`.
+
+3. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the app in your browser at `http://localhost:3000`.
+
+## Production Build
+
+```bash
+npm run build
+npm run start
+```
+
+## Docker
+
+Build the image:
+
+```bash
+docker build -t email-management-app .
+```
+
+Run the container with your environment file:
+
+```bash
+docker run --env-file .env -p 3000:3000 email-management-app
+```
+
+## Project Structure
+
+- `src/` - React frontend
+- `server/` - API routes, controllers, services, and workers
+- `server.ts` - App entrypoint
+- `Dockerfile` - Container build definition
+
+## API Overview
+
+The backend exposes routes for:
+
+- Authentication
+- Email sending
+- Analytics and queue metrics
+
+## Security Reminder
+
+Do not commit real credentials, API keys, or environment files containing secrets. Keep them in your local `.env` or your deployment secret manager.
